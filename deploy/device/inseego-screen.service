@@ -1,0 +1,22 @@
+[Unit]
+Description=Custom Inseego touchscreen interface
+After=ansd.service carrier_init.service
+Requires=carrier_init.service
+ConditionPathExists=/dev/fb0
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/data/inseego-screen-demo
+ExecStart=/usr/bin/python3 /data/inseego-screen-demo/demo.py --persistent
+ExecStopPost=/bin/sh /data/inseego-screen-demo/fallback.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=online.target lab-test-mode.target

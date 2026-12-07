@@ -1,0 +1,40 @@
+Clash subscription code review -- 2026-12-06, Asia/Hong_Kong
+
+Scope: active /data/m3000-openui/release-jiLozu/full.py, served www assets,
+clash.service and its override, current Clash config structure, /opt/clash files,
+current listeners, and installed Mihomo binary provenance. This is not a full
+firmware or all-process audit and is not a guarantee against every data leak.
+
+Subscription handling:
+The browser POSTs the supplied URL to local /api/clash/subscribe. The handler
+downloads that URL using urllib, writes /data/clash/config.yaml, then requests
+a reload at 127.0.0.1:9090. No hard-coded external subscription upload,
+analytics destination, conversion service or external Clash dashboard was found
+in the reviewed path. Current config has no HTTP URLs or remote providers.
+An imported subscription can itself introduce remote providers/rules/DNS URLs;
+those must be reviewed when supplied.
+
+Binary check:
+Official MetaCubeX/mihomo v1.19.34 linux-armv7 release archive downloaded from:
+https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-armv7-v1.19.34.gz
+Compressed SHA256 (matches GitHub release asset metadata):
+aa5e51572e29ce22ace7b6e28e611e1f1f635210d76420d161ce12a5431bf93e
+Uncompressed SHA256 (matches installed /opt/clash/mihomo exactly):
+8005d575015e35cb3a7f469a61f56ce428e152ffe45a5370512820a2e1c0d5b1
+
+Security findings requiring attention before a private subscription is imported:
+1. Mihomo external-controller listens on :::9090 with no nonempty secret.
+2. The custom 8080 Clash routes handle config reads/writes, import, control and
+   arbitrary forwarding to local Mihomo without calling require_auth(). A
+   request to /api/clash/config with no credentials returned HTTP 200 + config.
+3. Import hardcodes external-controller: 0.0.0.0:9090, so changing only the
+   current config's bind address would be undone by the next import.
+4. The local proxy dashboard inserts group/node names into innerHTML without
+   HTML escaping. Untrusted subscription names can inject markup. This is a
+   potential leak/execution path, not evidence of a currently malicious script.
+
+The screen demo uses only localhost Mihomo API calls. Node delay testing sends
+only the fixed URL https://www.gstatic.com/generate_204 through the requested
+node, never the subscription URL or configuration. It is not a download-speed
+test. Probe traffic consumes a small amount of data and reaches that endpoint.
+No existing web-panel/auth/network configuration was changed by this review.

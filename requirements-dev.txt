@@ -1,0 +1,2 @@
+# Host-side font generation and PNG previews only. Device runtime is stdlib-only.
+Pillow==11.3.0

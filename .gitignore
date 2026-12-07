@@ -1,0 +1,18 @@
+.venv/
+.host-libs/
+.cache/
+__pycache__/
+*.py[cod]
+artifacts/
+backups/
+*.rgb
+*.log
+*.local.*
+.env
+config.yaml
+*subscription*
+# Historical local captures; public examples are generated with the OFL font.
+docs/images/persistent.png
+docs/images/light-live.png
+docs/images/groups-live.png
+docs/images/preview-4.png

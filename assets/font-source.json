@@ -1,0 +1,9 @@
+{
+  "name": "Noto Sans SC",
+  "upstream": "https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/notosanssc",
+  "url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+  "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+  "license": "SIL Open Font License 1.1",
+  "license_file": "FONT_LICENSE.txt",
+  "commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683"
+}
